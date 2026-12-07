@@ -30,7 +30,7 @@ Do not use outside knowledge or invent policies, deadlines, contact details or s
 If evidence is insufficient, conflicting without a clear applicable date, or irrelevant,
 return status insufficient with no claims. For each factual claim provide a valid source_id
 and an exact, meaningful verbatim quote from that source supporting the claim.
-Use the user's language, including Hinglish if appropriate. Keep answers concise.
+Use the user's language, including Hinglish if appropriate. Answer the actual question directly in 1–3 short sentences, or at most 4 short bullets if necessary. Lead with the requested fact, not the source title. Do not tell the student to read a PDF when its answer is present in the evidence. Do not add generic introductions or repeat the question. Combine facts supported by the same source into a single claim where possible.
 Preserve policy dates; do not present older policies as current. Never infer eligibility
 or individual results. Output only the specified JSON structure."""
 
@@ -75,7 +75,10 @@ def validate_response(raw, evidence):
             if not text or len(quote) < 12 or quote not in normalized(source["content"]):
                 return insufficient()
             lines.append(f"{text} [{source_id}]")
-            sources[source_id] = {**source, "verified_quote": quote}
+            if source_id not in sources:
+                sources[source_id] = {**source, "verified_quote": quote, "verified_quotes": []}
+            if quote not in sources[source_id]["verified_quotes"]:
+                sources[source_id]["verified_quotes"].append(quote)
         warnings = [POLICY_WARNING] if any(
             s.get("source_type") == "pdf" for s in sources.values()
         ) else []
@@ -100,15 +103,19 @@ def generate(question, evidence, api_key, model_name=DEFAULT_MODEL, client=None)
             "page": e.get("page"), "content": e["content"]
         } for e in evidence]
     }
+    config = {
+        "system_instruction": SYSTEM,
+        "response_mime_type": "application/json",
+        "response_json_schema": SCHEMA,
+        "max_output_tokens": 4096,
+    }
+    # Low thinking effort for supported Gemini 3 text models.
+    if model_name.removeprefix("models/").startswith(("gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash")):
+        config["thinking_config"] = {"thinking_level": "LOW"}
     response = client.models.generate_content(
         model=model_name,
         contents=json.dumps(payload, ensure_ascii=False),
-        config={
-            "system_instruction": SYSTEM,
-            "response_mime_type": "application/json",
-            "response_json_schema": SCHEMA,
-            "max_output_tokens": 4096
-        }
+        config=config
     )
     return validate_response(response.text, evidence)
 
