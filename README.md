@@ -47,7 +47,7 @@ If data is already prepared, skip scraping and preparation. The first embedding 
 
 ## Optional Gemini mode
 
-Local evidence search does not require an API key. To enable answer generation, copy `.env.example` to `.env`, set `GEMINI_API_KEY` and a supported `GEMINI_MODEL`. Never commit the key. Only use Gemini mode if you are authorized to send relevant institutional excerpts and questions to Google's API. API usage may incur charges.
+Quick AI answers is the default mode, with references collapsed below each answer. Local document search is available separately and does not require an API key. To enable answer generation, copy `.env.example` to `.env`, set `GEMINI_API_KEY` and a supported `GEMINI_MODEL`. Never commit the key. Only use Gemini mode if you are authorized to send relevant institutional excerpts and questions to Google's API. API usage may incur charges.
 
 ## Testing and evaluation
 
@@ -67,12 +67,12 @@ The report is written locally to `storage/evaluation.csv`. It includes 20 campus
 
 ## Safeguards and limitations
 
-- Local-only retrieval by default; external generation requires consent.
+- External generation is the default interface mode but is blocked until explicit consent and an API key are present; local search remains available.
 - Source identifiers and supporting verbatim quotes are checked against retrieved text.
 - Citation validation does not prove that generated claims logically follow from the quotes.
 - Historical policies and incomplete or conflicting documents require human verification.
 - PDF links may lead to the official handbook listing rather than the individual document.
 - The assistant cannot access student-specific records, verify current schedules absent from its corpus, or provide official decisions.
-- The current application processes standalone questions, not conversational follow-ups.
+- The current application processes standalone questions, not conversational follow-ups. Repeated identical successful AI questions are cached within a chat session; response times are measured in the interface. Gemini 3 Flash text models use low thinking effort when supported.
 
 This is an educational prototype, not an official institutional service.
