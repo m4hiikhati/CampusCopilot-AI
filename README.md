@@ -1,4 +1,12 @@
-# CampusCopilot AI
+# Agent Studio | AI Agents Internship Portfolio
+
+Four agent workspaces built by Mahi Khati: Campus Copilot, Review Intelligence, Research Brief, and Workflow Audit. The React dashboard and FastAPI backend reuse the original campus RAG pipeline. See [portfolio setup, demo and limitations](PORTFOLIO.md).
+
+**Start all four on Windows:** `powershell -ExecutionPolicy Bypass -File .\start-portfolio.ps1` (existing venv and Node.js LTS required). Open http://127.0.0.1:8000.
+
+---
+
+## Original CampusCopilot implementation
 
 An unofficial multilingual campus information assistant for K. J. Somaiya Institute of Technology (KJSIT). It uses retrieval-augmented generation (RAG) to help students find institutional information without inventing policies.
 
