@@ -91,7 +91,7 @@ def render_result(result):
                     st.text(quote)
                 url = s.get("source", "")
                 if url.startswith("https://kjsit.somaiya.edu.in/"):
-                    st.link_button("Official source", url)
+                    st.caption("Official source: " + url)
                 if page is not None:
                     st.caption("Link may open the handbook listing.")
                 st.divider()
