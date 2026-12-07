@@ -1,0 +1,26 @@
+# Virtual environment
+venv/
+.venv/
+
+# Secret API keys
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# College documents and extracted data
+data/
+
+# Generated vector database
+storage/
+
+# Model cache
+.cache/
+
+# IDE settings
+.vscode/
