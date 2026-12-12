@@ -1,5 +1,23 @@
 # Agent Studio | AI Agents Internship Portfolio
 
+## Recruiter showcase (no API key required)
+
+Open [showcase/index.html](showcase/index.html) in your browser after cloning or downloading this repository. No Python, Node, credentials or campus files are needed for this standalone offline demo.
+
+- Campus assistant: fictional knowledge base, keyword retrieval, supporting source quotes and abstention examples.
+- Customer feedback intelligence: fictional skincare reviews, sentiment and theme counts, editable support replies, human approval and CSV export.
+- Evaluation: twelve authored retrieval checks and four sentiment checks, with expected/actual outcomes and measured browser processing time. These are synthetic regression checks, not real-world accuracy.
+
+The offline showcase uses deterministic keyword and lexicon rules, **not** Gemini, embeddings or FAISS. The original RAG and four-agent portfolio implementations remain below. No data leaves the browser. The fictional campus policies are not KJSIT policies; product reviews are invented and are not Pilgrim customer data. The local sentiment baseline cannot reliably interpret sarcasm, context or complex negation.
+
+### Two-minute walkthrough
+
+1. Ask about library hours, expand the source, then ask for your individual CGPA and show abstention.
+2. Load the skincare reviews, inspect recurring themes, edit and approve a reply, and export only approved drafts.
+3. Run evaluation and explain the limits of authored test cases. For the actual RAG pipeline, follow the setup below with authorized local documents.
+
+---
+
 Four agent workspaces built by Mahi Khati: Campus Copilot, Review Intelligence, Research Brief, and Workflow Audit. The React dashboard and FastAPI backend reuse the original campus RAG pipeline. See [portfolio setup, demo and limitations](PORTFOLIO.md).
 
 **Start all four on Windows:** `powershell -ExecutionPolicy Bypass -File .\start-portfolio.ps1` (existing venv and Node.js LTS required). Open http://127.0.0.1:8000.
